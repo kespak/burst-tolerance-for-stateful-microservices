@@ -22,6 +22,6 @@ kubectl must be configured to access the K8s environment
 ProxySQL must be accessible
 Config values set in config.env accordingly to the environment
 
-## Running the scrip
+## Running the script
 
 The script will monitor the memory of Galera Cluster pods. Once memory on any of the pods reaches the threshold set in config.env file, it will initiate scaling of the statefulSet. The workload will then be balanced across the two remaining nodes. Until either the two nodes crash due to overwhelming load or until the 3rd pods scales vertically. Once the 3rd pod is scaled vertically, worload is transferred to it from the remaining two nodes.
