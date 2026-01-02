@@ -8,7 +8,7 @@ for PROXY_IP in "${PROXY_IPS[@]}";
     do
     PROXYSQL_STATUS=$(mysql -h $PROXY_IP -u$PROXY_USER -p$PROXY_PASSWORD -P $PROXY_PORT -e "SELECT 1;")
     if [ -z "${PROXYSQL_STATUS}" ]; then
-        echo "ProxySQL status is not operationa. Exiting."
+        echo "ProxySQL status is not operation. Exiting."
         exit
     fi
 done
@@ -23,7 +23,7 @@ do
         if [ $CONTAINER_MEM_USE -gt $MEMORY_BALANCING_LIMIT ] ; then
             for PROXY_IP in "${PROXY_IPS[@]}"; 
             do
-                # dissalow connections to the pod that is about to be scaled vertically
+                # disallow connections to the pod that is about to be scaled vertically
                 mysql -h $PROXY_IP -u$PROXY_USER -p$PROXY_PASSWORD -P $PROXY_PORT  -e \
         "UPDATE mysql_servers
 SET status = \"OFFLINE_SOFT\", weight=10 
